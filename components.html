@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Coach — UI Component Library</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* 쇼케이스 전용 스타일 */
+    body { background: #d8d8d8; }
+    .showcase-wrap {
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--color-bg);
+      min-height: 100vh;
+      padding: 24px 20px 80px;
+    }
+    .showcase-title {
+      font-family: var(--font-eng);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+    .showcase-subtitle {
+      font-size: 13px;
+      color: var(--color-text-sub);
+      margin-bottom: 40px;
+    }
+    .comp-section { margin-bottom: 48px; }
+    .comp-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .comp-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comp-row--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .comp-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+    .comp-item { display: flex; flex-direction: column; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .color-swatch {
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 10px;
+    }
+    .color-swatch span {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+<div class="showcase-wrap">
+
+  <p class="showcase-title">Money Coach</p>
+  <p class="showcase-subtitle">UI Component Library · Calm Finance Design System</p>
+
+
+  <!-- ① 색상 시스템 -->
+  <div class="comp-section">
+    <p class="comp-section-title">① Color System</p>
+    <div class="grid-2">
+      <div class="color-swatch" style="background:#006C49"><span>#006C49 Primary</span></div>
+      <div class="color-swatch" style="background:#10B981"><span>#10B981 Primary Light</span></div>
+      <div class="color-swatch" style="background:#40C2FD"><span>#40C2FD Secondary</span></div>
+      <div class="color-swatch" style="background:#BA1A1A"><span>#BA1A1A Danger</span></div>
+      <div class="color-swatch" style="background:#F4FBF4; border:1px solid #DDE4DD"><span style="color:#444">Background</span></div>
+      <div class="color-swatch" style="background:#DDE4DD; border:1px solid #ccc"><span style="color:#444">Border</span></div>
+    </div>
+  </div>
+
+
+  <!-- ② App Header -->
+  <div class="comp-section">
+    <p class="comp-section-title">② App Header</p>
+    <p class="comp-label">app-header</p>
+    <div style="background:var(--color-bg); border:1px solid var(--color-border); border-radius:16px; overflow:hidden;">
+      <header class="app-header">
+        <span class="app-header__logo brand-logo">Money Coach</span>
+        <div class="app-header__actions">
+          <button class="header-icon-btn" aria-label="알림">
+            <span class="material-icons">notifications_none</span>
+          </button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+
+  <!-- ③ Page Header -->
+  <div class="comp-section">
+    <p class="comp-section-title">③ Page Header</p>
+    <p class="comp-label">page-header</p>
+    <div style="background:var(--color-bg); border:1px solid var(--color-border); border-radius:16px; overflow:hidden;">
+      <header class="page-header">
+        <button class="page-header__back" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">소비 기록</h1>
+        <span class="page-header__spacer"></span>
+      </header>
+    </div>
+  </div>
+
+
+  <!-- ④ Bottom Navigation -->
+  <div class="comp-section">
+    <p class="comp-section-title">④ Bottom Navigation + FAB</p>
+    <p class="comp-label">bottom-nav / nav-item / nav-fab</p>
+    <div style="position:relative; height:80px; background:var(--color-surface); border:1px solid var(--color-border); border-radius:16px; overflow:hidden;">
+      <nav style="position:absolute; bottom:0; left:0; right:0; height:66px; background:var(--color-surface); border-top:1px solid var(--color-border); border-radius:16px 16px 0 0; display:flex; align-items:center; justify-content:space-around; padding:0 8px;">
+        <a class="nav-item nav-item--active" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--color-primary); padding:6px 14px;">
+          <span class="material-icons nav-item__icon">home</span>
+          <span class="nav-item__label">Home</span>
+        </a>
+        <a class="nav-item" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--color-text-muted); padding:6px 14px;">
+          <span class="material-icons nav-item__icon">analytics</span>
+          <span class="nav-item__label">Analysis</span>
+        </a>
+        <button style="width:52px; height:52px; border-radius:50%; background:var(--color-primary); color:#fff; border:none; display:flex; align-items:center; justify-content:center; flex-shrink:0; transform:translateY(-10px); box-shadow:0 4px 16px rgba(0,108,73,.38);">
+          <span class="material-icons" style="font-size:26px;">add</span>
+        </button>
+        <a class="nav-item" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--color-text-muted); padding:6px 14px;">
+          <span class="material-icons nav-item__icon">track_changes</span>
+          <span class="nav-item__label">Goal</span>
+        </a>
+        <a class="nav-item" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--color-text-muted); padding:6px 14px;">
+          <span class="material-icons nav-item__icon">person</span>
+          <span class="nav-item__label">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+
+  <!-- ⑤ Buttons -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑤ Buttons</p>
+    <div class="comp-row">
+      <div class="comp-item">
+        <p class="comp-label">btn-primary</p>
+        <button class="btn-primary">시작하기 →</button>
+      </div>
+      <div class="comp-item">
+        <p class="comp-label">btn-secondary</p>
+        <button class="btn-secondary">보조 버튼</button>
+      </div>
+      <div class="comp-item">
+        <p class="comp-label">btn-ghost</p>
+        <button class="btn-ghost">취소</button>
+      </div>
+      <div class="comp-item">
+        <p class="comp-label">btn-danger</p>
+        <button class="btn-danger">삭제하기</button>
+      </div>
+      <div class="comp-item">
+        <p class="comp-label">btn--sm (small variant)</p>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary btn--sm">저장</button>
+          <button class="btn-secondary btn--sm">편집</button>
+          <button class="btn-ghost btn--sm">취소</button>
+        </div>
+      </div>
+      <div class="comp-item">
+        <p class="comp-label">btn-kakao / btn-google</p>
+        <button class="btn-social btn-kakao">
+          <span style="font-size:18px;">💬</span> 카카오로 시작하기
+        </button>
+      </div>
+      <div>
+        <button class="btn-social btn-google" style="margin-top:8px;">
+          <span class="material-icons" style="font-size:18px; color:#4285F4;">language</span> Google로 시작하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑥ Form Inputs -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑥ Form Inputs</p>
+    <div class="comp-row">
+      <div class="input-group">
+        <label class="input-label">이메일</label>
+        <input class="input-field" type="email" placeholder="이메일을 입력해주세요" />
+        <p class="comp-label" style="margin:0">input-field (default)</p>
+      </div>
+      <div class="input-group">
+        <label class="input-label">비밀번호 (포커스 효과)</label>
+        <input class="input-field" type="password" value="●●●●●●●●" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">에러 상태</label>
+        <input class="input-field input-field--error" value="잘못된 이메일" />
+        <p class="input-helper input-helper--error">올바른 이메일 형식이 아니에요.</p>
+      </div>
+      <div class="input-group">
+        <label class="input-label">메모 (textarea)</label>
+        <textarea class="textarea-field" placeholder="오늘 소비에 대한 메모를 남겨보세요..."></textarea>
+      </div>
+      <div class="input-group">
+        <label class="input-label">검색</label>
+        <div class="search-input">
+          <span class="material-icons search-input__icon">search</span>
+          <input class="search-input__field" type="search" placeholder="소비 내역 검색" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑦ Cards -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑦ Cards</p>
+    <div class="comp-row">
+
+      <div class="comp-item">
+        <p class="comp-label">ai-card (AI Coach)</p>
+        <div class="ai-card">
+          <div class="ai-card__icon-wrap">
+            <span class="material-icons">smart_toy</span>
+          </div>
+          <div class="ai-card__body">
+            <p class="ai-card__title">오늘의 코칭 메시지</p>
+            <p class="ai-card__message">좋은 소비 습관이 만들어지고 있어요. 지난주보다 식비를 12% 줄였어요! 🎉</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-item">
+        <p class="comp-label">dashboard-card</p>
+        <div class="dashboard-card">
+          <p class="dashboard-card__label">이번 달 소비</p>
+          <p class="dashboard-card__value">1,245,000원</p>
+          <p class="dashboard-card__sub">예산의 73% 사용했어요</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="comp-item">
+          <p class="comp-label">stats-card</p>
+          <div class="stats-card">
+            <p class="stats-card__label">소비 점수</p>
+            <p class="stats-card__value">82점</p>
+            <span class="stats-card__trend stats-card__trend--down">
+              <span class="material-icons">trending_down</span> 지난주 +5점
+            </span>
+          </div>
+        </div>
+        <div class="comp-item">
+          <p class="comp-label">stats-card (up)</p>
+          <div class="stats-card">
+            <p class="stats-card__label">절약 금액</p>
+            <p class="stats-card__value">55,000원</p>
+            <span class="stats-card__trend stats-card__trend--up">
+              <span class="material-icons">trending_up</span> +18%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-item">
+        <p class="comp-label">profile-card</p>
+        <div class="profile-card">
+          <div class="profile-card__top">
+            <div class="profile-card__avatar">
+              <span class="material-icons" style="font-size:32px;">person</span>
+            </div>
+            <div class="profile-card__info">
+              <p class="profile-card__name">김지수</p>
+              <p class="profile-card__email">jisu.kim@example.com</p>
+            </div>
+          </div>
+          <div class="profile-card__stats">
+            <div class="profile-card__stat">
+              <p class="profile-card__stat-value">12,450P</p>
+              <p class="profile-card__stat-label">보유 포인트</p>
+            </div>
+            <div class="profile-card__stat">
+              <p class="profile-card__stat-value">85%</p>
+              <p class="profile-card__stat-label">목표 달성률</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ⑧ Expense List Item -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑧ Expense List Item</p>
+    <p class="comp-label">expense-item / expense-icon / expense-info / expense-amount</p>
+    <div class="card" style="padding: 0 20px;">
+      <div class="expense-list">
+        <div class="expense-item">
+          <div class="expense-icon" style="background:var(--cat-food)">
+            <span class="material-icons">restaurant</span>
+          </div>
+          <div class="expense-info">
+            <p class="expense-name">스타벅스 아메리카노</p>
+            <p class="expense-meta">식비 · 오후 2:30</p>
+          </div>
+          <p class="expense-amount">-4,500원</p>
+        </div>
+        <div class="expense-item">
+          <div class="expense-icon" style="background:var(--cat-shopping)">
+            <span class="material-icons">shopping_bag</span>
+          </div>
+          <div class="expense-info">
+            <p class="expense-name">무신사 스토어</p>
+            <p class="expense-meta">쇼핑 · 어제</p>
+          </div>
+          <p class="expense-amount">-52,000원</p>
+        </div>
+        <div class="expense-item">
+          <div class="expense-icon" style="background:var(--cat-transport)">
+            <span class="material-icons">directions_bus</span>
+          </div>
+          <div class="expense-info">
+            <p class="expense-name">광역버스 요금</p>
+            <p class="expense-meta">교통 · 6월 20일</p>
+          </div>
+          <p class="expense-amount">-2,800원</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑨ Category Button -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑨ Category Button</p>
+    <p class="comp-label">category-btn / category-btn--active / category-grid</p>
+    <div class="category-grid">
+      <button class="category-btn category-btn--active" data-category="식비">
+        <div class="category-btn__icon" style="background:var(--cat-food)">
+          <span class="material-icons">restaurant</span>
+        </div>
+        <span class="category-btn__label">식비</span>
+      </button>
+      <button class="category-btn" data-category="교통">
+        <div class="category-btn__icon" style="background:var(--cat-transport)">
+          <span class="material-icons">directions_bus</span>
+        </div>
+        <span class="category-btn__label">교통</span>
+      </button>
+      <button class="category-btn" data-category="쇼핑">
+        <div class="category-btn__icon" style="background:var(--cat-shopping)">
+          <span class="material-icons">shopping_bag</span>
+        </div>
+        <span class="category-btn__label">쇼핑</span>
+      </button>
+      <button class="category-btn" data-category="문화">
+        <div class="category-btn__icon" style="background:var(--cat-culture)">
+          <span class="material-icons">movie</span>
+        </div>
+        <span class="category-btn__label">문화</span>
+      </button>
+      <button class="category-btn" data-category="생활">
+        <div class="category-btn__icon" style="background:var(--cat-life)">
+          <span class="material-icons">home_repair_service</span>
+        </div>
+        <span class="category-btn__label">생활</span>
+      </button>
+      <button class="category-btn" data-category="의료">
+        <div class="category-btn__icon" style="background:var(--cat-medical)">
+          <span class="material-icons">medical_services</span>
+        </div>
+        <span class="category-btn__label">의료</span>
+      </button>
+      <button class="category-btn" data-category="기타">
+        <div class="category-btn__icon" style="background:var(--cat-etc)">
+          <span class="material-icons">more_horiz</span>
+        </div>
+        <span class="category-btn__label">기타</span>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ⑩ Progress Bar -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑩ Progress Bar</p>
+    <div class="comp-row">
+      <div>
+        <p class="comp-label">progress-fill (mint green 73%)</p>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span class="progress-label__text">남은 예산</span>
+            <span class="progress-label__value">455,000원</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:73%"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="comp-label">progress-fill--secondary (목표 달성 85%)</p>
+        <div class="progress-bar">
+          <div class="progress-fill progress-fill--secondary" style="width:85%"></div>
+        </div>
+      </div>
+      <div>
+        <p class="comp-label">progress-fill--warning (주의 90%)</p>
+        <div class="progress-bar">
+          <div class="progress-fill progress-fill--warning" style="width:90%"></div>
+        </div>
+      </div>
+      <div>
+        <p class="comp-label">progress-bar--sm</p>
+        <div class="progress-bar progress-bar--sm">
+          <div class="progress-fill" style="width:60%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑪ Badge -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑪ Badge</p>
+    <div class="comp-row--horizontal">
+      <span class="badge badge--primary">목표 달성</span>
+      <span class="badge badge--success">건강 소비</span>
+      <span class="badge badge--warning">주의 필요</span>
+      <span class="badge badge--danger">예산 초과</span>
+      <span class="badge badge--info">AI 분석</span>
+      <span class="badge badge--neutral">일반</span>
+    </div>
+  </div>
+
+
+  <!-- ⑫ Filter Chip -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑫ Filter Chip</p>
+    <div class="chips-row">
+      <button class="filter-chip filter-chip--active">전체</button>
+      <button class="filter-chip">식비</button>
+      <button class="filter-chip">교통</button>
+      <button class="filter-chip">쇼핑</button>
+      <button class="filter-chip">문화</button>
+      <button class="filter-chip">의료</button>
+    </div>
+  </div>
+
+
+  <!-- ⑬ Modal -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑬ Modal</p>
+    <p class="comp-label">modal-overlay / modal-content / modal-actions</p>
+    <!-- 인라인 미리보기 (실제 모달은 position:fixed) -->
+    <div style="border-radius:16px; overflow:hidden; background:rgba(0,0,0,0.3); padding:20px;">
+      <div class="modal-content" style="animation:none;">
+        <h2 class="modal-title">정말 삭제하시겠어요?</h2>
+        <p class="modal-desc">삭제된 기록은 복구할 수 없어요.</p>
+        <div class="modal-actions">
+          <button class="btn-ghost">취소</button>
+          <button class="btn-danger">삭제</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-secondary btn--sm" style="margin-top:10px;" onclick="document.getElementById('demo-modal').classList.remove('modal-overlay--hidden')">
+      모달 열기 데모
+    </button>
+  </div>
+
+
+  <!-- ⑭ Bottom Sheet -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑭ Bottom Sheet</p>
+    <p class="comp-label">bottom-sheet-overlay / bottom-sheet / bottom-sheet__handle</p>
+    <!-- 인라인 미리보기 -->
+    <div style="background:rgba(0,0,0,0.3); border-radius:16px; overflow:hidden;">
+      <div class="bottom-sheet" style="animation:none; border-radius:24px; margin:0;">
+        <div class="bottom-sheet__handle"></div>
+        <p class="bottom-sheet__title">카테고리 선택</p>
+        <button class="btn-primary">확인</button>
+      </div>
+    </div>
+    <button class="btn-secondary btn--sm" style="margin-top:10px;" onclick="document.getElementById('demo-sheet').classList.remove('bottom-sheet-overlay--hidden')">
+      바텀시트 열기 데모
+    </button>
+  </div>
+
+
+  <!-- ⑮ Toast -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑮ Toast</p>
+    <p class="comp-label">toast / toast--success / toast--error / toast--info</p>
+    <div class="comp-row">
+      <div class="toast toast--visible" style="position:static; transform:none; opacity:1;">
+        <span class="material-icons">check_circle</span> 소비 기록이 저장되었어요.
+      </div>
+      <div class="toast toast--success toast--visible" style="position:static; transform:none; opacity:1;">
+        <span class="material-icons">check_circle</span> 이번 달 목표를 달성했어요! 🎉
+      </div>
+      <div class="toast toast--error toast--visible" style="position:static; transform:none; opacity:1;">
+        <span class="material-icons">error_outline</span> 저장에 실패했어요. 다시 시도해주세요.
+      </div>
+      <div class="toast toast--info toast--visible" style="position:static; transform:none; opacity:1;">
+        <span class="material-icons">info_outline</span> AI 리포트가 업데이트되었어요.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑯ Empty State -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑯ Empty State</p>
+    <div class="card">
+      <div class="empty-state">
+        <div class="empty-state__icon-wrap">
+          <span class="material-icons">receipt_long</span>
+        </div>
+        <p class="empty-state__title">아직 소비 기록이 없어요</p>
+        <p class="empty-state__desc">첫 번째 소비를 기록하면 AI가 소비 습관을 분석해 드려요.</p>
+        <button class="btn-primary btn--sm" style="width:auto; padding:0 32px;">소비 기록하기</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑰ Loading Skeleton -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑰ Loading Skeleton</p>
+
+    <p class="comp-label">skeleton-card</p>
+    <div class="skeleton-card">
+      <div class="skeleton-card__header">
+        <div class="skeleton skeleton-circle" style="width:44px; height:44px; flex-shrink:0;"></div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="skeleton skeleton-text--lg" style="width:60%;"></div>
+          <div class="skeleton skeleton-text" style="width:40%;"></div>
+        </div>
+      </div>
+      <div class="skeleton skeleton-text--lg" style="width:80%;"></div>
+      <div class="skeleton skeleton-text" style="width:50%;"></div>
+    </div>
+
+    <p class="comp-label" style="margin-top:16px;">skeleton-stats (2열)</p>
+    <div class="skeleton-stats">
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-text" style="width:50%;"></div>
+        <div class="skeleton skeleton-text--lg" style="width:70%; margin-top:8px;"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton skeleton-text" style="width:50%;"></div>
+        <div class="skeleton skeleton-text--lg" style="width:70%; margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <p class="comp-label" style="margin-top:16px;">skeleton-list-item</p>
+    <div class="card" style="padding:0 20px;">
+      <div class="skeleton-list-item">
+        <div class="skeleton skeleton-circle" style="width:44px; height:44px; flex-shrink:0;"></div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="skeleton skeleton-text" style="width:55%;"></div>
+          <div class="skeleton skeleton-text--sm" style="width:35%;"></div>
+        </div>
+        <div class="skeleton skeleton-text" style="width:60px;"></div>
+      </div>
+      <div class="skeleton-list-item">
+        <div class="skeleton skeleton-circle" style="width:44px; height:44px; flex-shrink:0;"></div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="skeleton skeleton-text" style="width:65%;"></div>
+          <div class="skeleton skeleton-text--sm" style="width:40%;"></div>
+        </div>
+        <div class="skeleton skeleton-text" style="width:60px;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑱ FAB -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑱ Floating Action Button</p>
+    <p class="comp-label">fab / fab--extended</p>
+    <div style="display:flex; gap:16px; align-items:center;">
+      <button class="fab" style="position:static; transform:none; box-shadow:var(--shadow-md);">
+        <span class="material-icons">add</span>
+      </button>
+      <button class="fab fab--extended" style="position:static; transform:none; box-shadow:var(--shadow-md);">
+        <span class="material-icons">add</span> 소비 기록
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ⑲ List Row (설정) -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑲ List Row</p>
+    <p class="comp-label">list-row / list-row__icon-wrap / list-row__label</p>
+    <div class="card" style="padding: 0 20px;">
+      <div class="list-row">
+        <div class="list-row__icon-wrap">
+          <span class="material-icons">notifications_none</span>
+        </div>
+        <span class="list-row__label">알림 설정</span>
+        <span class="list-row__chevron material-icons">chevron_right</span>
+      </div>
+      <div class="list-row">
+        <div class="list-row__icon-wrap">
+          <span class="material-icons">lock_outline</span>
+        </div>
+        <span class="list-row__label">데이터 및 보안</span>
+        <span class="list-row__chevron material-icons">chevron_right</span>
+      </div>
+      <div class="list-row">
+        <div class="list-row__icon-wrap">
+          <span class="material-icons">help_outline</span>
+        </div>
+        <span class="list-row__label">고객 지원</span>
+        <span class="list-row__value">v2.4.0</span>
+        <span class="list-row__chevron material-icons">chevron_right</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑳ Divider -->
+  <div class="comp-section">
+    <p class="comp-section-title">⑳ Divider</p>
+    <div class="divider">또는 간편 로그인</div>
+  </div>
+
+
+</div><!-- /.showcase-wrap -->
+
+
+<!-- 데모 모달 -->
+<div id="demo-modal" class="modal-overlay modal-overlay--hidden">
+  <div class="modal-content">
+    <h2 class="modal-title">정말 삭제하시겠어요?</h2>
+    <p class="modal-desc">삭제된 기록은 복구할 수 없어요.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="document.getElementById('demo-modal').classList.add('modal-overlay--hidden')">취소</button>
+      <button class="btn-danger" onclick="document.getElementById('demo-modal').classList.add('modal-overlay--hidden')">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- 데모 바텀시트 -->
+<div id="demo-sheet" class="bottom-sheet-overlay bottom-sheet-overlay--hidden" onclick="if(event.target===this)this.classList.add('bottom-sheet-overlay--hidden')">
+  <div class="bottom-sheet">
+    <div class="bottom-sheet__handle"></div>
+    <p class="bottom-sheet__title">카테고리 선택</p>
+    <div class="category-grid">
+      <button class="category-btn category-btn--active">
+        <div class="category-btn__icon" style="background:var(--cat-food)"><span class="material-icons">restaurant</span></div>
+        <span class="category-btn__label">식비</span>
+      </button>
+      <button class="category-btn">
+        <div class="category-btn__icon" style="background:var(--cat-transport)"><span class="material-icons">directions_bus</span></div>
+        <span class="category-btn__label">교통</span>
+      </button>
+      <button class="category-btn">
+        <div class="category-btn__icon" style="background:var(--cat-shopping)"><span class="material-icons">shopping_bag</span></div>
+        <span class="category-btn__label">쇼핑</span>
+      </button>
+      <button class="category-btn">
+        <div class="category-btn__icon" style="background:var(--cat-culture)"><span class="material-icons">movie</span></div>
+        <span class="category-btn__label">문화</span>
+      </button>
+    </div>
+    <button class="btn-primary" onclick="document.getElementById('demo-sheet').classList.add('bottom-sheet-overlay--hidden')">확인</button>
+  </div>
+</div>
+
+</body>
+</html>

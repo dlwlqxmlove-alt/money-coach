@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#006c49" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="AI 코치와 함께하는 스마트 소비 관리 앱" />
+  <title>Money Coach</title>
+
+  <!-- ── 폰트 CDN ── -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <!-- ── CSS ── -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div id="app" class="app">
+
+    <!-- ══════════════════════════════════════════════════════
+         1. 온보딩 (Splash)
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-onboarding"
+      class="screen screen--active screen--no-nav"
+      role="main"
+      aria-label="온보딩"
+    >
+      <main class="screen-body screen-body--full">
+        <div class="onboarding-inner">
+
+          <div class="onboarding-hero">
+            <div class="onboarding-mascot">
+              <img src="assets/images/div.png" alt="" />
+            </div>
+
+            <h1 class="onboarding-logo">Money Coach</h1>
+            <p class="onboarding-tagline">
+              소비 DNA를 분석해서<br>더 스마트하게 절약해요
+            </p>
+          </div>
+
+          <div class="onboarding-features">
+            <div class="onboarding-feature">
+              <div class="onboarding-feature-icon">
+                <span class="material-icons">smart_toy</span>
+              </div>
+              <span>AI 분석</span>
+            </div>
+            <div class="onboarding-feature">
+              <div class="onboarding-feature-icon">
+                <span class="material-icons">track_changes</span>
+              </div>
+              <span>목표 관리</span>
+            </div>
+            <div class="onboarding-feature">
+              <div class="onboarding-feature-icon">
+                <span class="material-icons">insights</span>
+              </div>
+              <span>월간 리포트</span>
+            </div>
+          </div>
+
+          <div class="onboarding-actions">
+            <button id="btn-start" class="btn-primary btn--lg">시작하기</button>
+            <button id="btn-already-login" class="btn-ghost">이미 계정이 있어요</button>
+          </div>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         2. 로그인 / 회원가입
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-login"
+      class="screen screen--no-nav"
+      role="main"
+      aria-label="로그인"
+    >
+      <main class="screen-body screen-body--full">
+        <div class="login-inner">
+
+          <div class="login-header">
+            <p class="login-logo">Money Coach</p>
+            <p class="login-sub">소비 코치와 함께 시작해요</p>
+          </div>
+
+          <!-- 탭 전환 -->
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab auth-tab--active" data-tab="login" role="tab" aria-selected="true">로그인</button>
+            <button class="auth-tab" data-tab="signup" role="tab" aria-selected="false">회원가입</button>
+          </div>
+
+          <!-- 로그인 폼 -->
+          <form id="form-login" class="auth-form" novalidate>
+            <div class="input-group">
+              <label class="input-label" for="login-email">이메일</label>
+              <input id="login-email" class="input-field" type="email" placeholder="이메일을 입력해주세요" autocomplete="email" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="login-password">비밀번호</label>
+              <input id="login-password" class="input-field" type="password" placeholder="비밀번호를 입력해주세요" autocomplete="current-password" />
+            </div>
+            <button id="btn-login" class="btn-primary" type="button">로그인</button>
+            <div class="auth-helper">
+              <label class="remember-label">
+                <input id="login-remember" class="remember-checkbox" type="checkbox" />
+                <span>로그인 상태 유지</span>
+              </label>
+              <button class="link-btn" type="button" id="btn-forgot-password">비밀번호 찾기</button>
+            </div>
+            <div class="divider">또는 간편 로그인</div>
+            <div class="social-section">
+              <button class="btn-social btn-kakao" type="button" aria-label="카카오로 시작하기">
+                <img src="assets/icons/kakao.svg" alt="" width="20" height="20" />
+                카카오로 시작하기
+              </button>
+              <button class="btn-social btn-google" type="button" aria-label="Google로 시작하기">
+                <img src="assets/icons/google.svg" alt="" width="20" height="20" />
+                Google로 시작하기
+              </button>
+            </div>
+            <p class="auth-switch">아직 계정이 없으신가요? <button class="link-btn link-btn--primary" type="button" data-switch-tab="signup">회원가입하기</button></p>
+          </form>
+
+          <!-- 회원가입 폼 -->
+          <form id="form-signup" class="auth-form auth-form--hidden" novalidate>
+            <div class="input-group">
+              <label class="input-label" for="signup-name">이름</label>
+              <input id="signup-name" class="input-field" type="text" placeholder="이름을 입력해주세요" autocomplete="name" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="signup-email">이메일</label>
+              <input id="signup-email" class="input-field" type="email" placeholder="이메일을 입력해주세요" autocomplete="email" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="signup-password">비밀번호</label>
+              <input id="signup-password" class="input-field" type="password" placeholder="8자 이상 입력해주세요" autocomplete="new-password" />
+            </div>
+            <button id="btn-signup" class="btn-primary" type="button">회원가입</button>
+            <div class="divider">또는 간편 회원가입</div>
+            <div class="social-section">
+              <button class="btn-social btn-kakao" type="button" aria-label="카카오로 회원가입">
+                <img src="assets/icons/kakao.svg" alt="" width="20" height="20" />
+                카카오로 회원가입
+              </button>
+              <button class="btn-social btn-google" type="button" aria-label="Google로 회원가입">
+                <img src="assets/icons/google.svg" alt="" width="20" height="20" />
+                Google로 회원가입
+              </button>
+            </div>
+            <p class="auth-switch">이미 계정이 있으신가요? <button class="link-btn link-btn--primary" type="button" data-switch-tab="login">로그인하기</button></p>
+          </form>
+
+          <footer class="auth-footer">
+            <p>© 2024 Money Coach. All rights reserved.</p>
+          </footer>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         3. 홈 대시보드
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-home"
+      class="screen"
+      role="main"
+      aria-label="홈 대시보드"
+    >
+      <header class="app-header">
+        <div>
+          <p class="app-header__greeting" id="home-greeting">안녕하세요! 👋</p>
+          <span class="app-header__logo brand-logo">Money Coach</span>
+        </div>
+        <div class="app-header__actions">
+          <button id="btn-notifications" class="header-icon-btn" aria-label="알림" style="position:relative;">
+            <span class="material-icons">notifications_none</span>
+            <span id="notif-badge" class="notif-badge" style="display:none;"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body">
+        <div class="screen-inner">
+
+          <!-- AI 코칭 카드 -->
+          <div class="ai-card ai-card--clickable" id="btn-go-ai-coach" role="button" tabindex="0" aria-label="AI 코치 자세히 보기">
+            <div class="ai-card__icon-wrap" aria-hidden="true">
+              <span class="material-icons">smart_toy</span>
+            </div>
+            <div class="ai-card__body">
+              <p class="ai-card__title">오늘의 코칭 메시지</p>
+              <p class="ai-card__message" id="home-ai-message">좋은 소비 습관이 만들어지고 있어요. 지난주보다 더 좋아졌어요! 🎉</p>
+            </div>
+            <span class="material-icons" style="color:rgba(255,255,255,.7);font-size:20px;flex-shrink:0;align-self:center;" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <!-- 이번 달 소비 카드 -->
+          <div class="dashboard-card" role="region" aria-label="이번 달 소비">
+            <p class="dashboard-card__label">이번 달 소비</p>
+            <p class="dashboard-card__value" id="monthly-total">-</p>
+            <p class="dashboard-card__sub" id="budget-sub">아직 소비 기록이 없어요</p>
+            <div class="progress-wrap" style="margin-top:16px;">
+              <div class="progress-label">
+                <span class="progress-label__text">남은 예산</span>
+                <span class="progress-label__value" id="budget-remain">-</span>
+              </div>
+              <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="budget-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 소비 점수 + 절약 금액 -->
+          <div class="stats-row" role="region" aria-label="소비 통계">
+            <div class="stats-card">
+              <p class="stats-card__label">소비 점수</p>
+              <p class="stats-card__value" id="score-value">-</p>
+              <span class="stats-card__trend stats-card__trend--down" id="score-trend" style="display:none;" aria-label="이번 달 소비 점수">
+                <span class="material-icons" aria-hidden="true">trending_up</span> 이번 달
+              </span>
+            </div>
+            <div class="stats-card">
+              <p class="stats-card__label">절약 금액</p>
+              <p class="stats-card__value" id="saving-value">-</p>
+              <span class="stats-card__trend stats-card__trend--down" aria-label="이번 달 절약">
+                <span class="material-icons" aria-hidden="true">savings</span> 이번 달
+              </span>
+            </div>
+          </div>
+
+          <!-- 최근 소비 내역 -->
+          <div role="region" aria-label="최근 소비 내역">
+            <div class="section-header">
+              <h2 class="section-title">최근 소비 내역</h2>
+              <button class="section-action" id="btn-view-all-expenses" type="button">전체보기</button>
+            </div>
+            <div class="card" style="padding:0 20px;">
+              <div class="expense-list" id="expense-list-home" aria-live="polite">
+                <!-- JS로 동적 렌더링 -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         4. 소비 기록 입력
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-expense-input"
+      class="screen screen--no-nav"
+      role="main"
+      aria-label="소비 기록 입력"
+    >
+      <header class="page-header">
+        <button class="page-header__back" data-back="screen-home" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">소비 기록</h1>
+        <span class="page-header__spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="screen-body">
+
+        <!-- 금액 입력 영역 -->
+        <div class="amount-area">
+          <p class="amount-label">얼마를 쓰셨나요?</p>
+          <div class="amount-display-row">
+            <span class="amount-display" id="amount-display" aria-live="polite" aria-atomic="true">0</span>
+            <span class="amount-unit">원</span>
+          </div>
+        </div>
+
+        <!-- 카테고리 + 메모 -->
+        <div class="expense-form-inner">
+
+          <div>
+            <p class="form-section-label">카테고리</p>
+            <div class="category-grid" role="group" aria-label="소비 카테고리 선택">
+              <button class="category-btn" data-category="식비" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-food)">
+                  <span class="material-icons">restaurant</span>
+                </div>
+                <span class="category-btn__label">식비</span>
+              </button>
+              <button class="category-btn" data-category="교통" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-transport)">
+                  <span class="material-icons">directions_bus</span>
+                </div>
+                <span class="category-btn__label">교통</span>
+              </button>
+              <button class="category-btn" data-category="쇼핑" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-shopping)">
+                  <span class="material-icons">shopping_bag</span>
+                </div>
+                <span class="category-btn__label">쇼핑</span>
+              </button>
+              <button class="category-btn" data-category="문화" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-culture)">
+                  <span class="material-icons">movie</span>
+                </div>
+                <span class="category-btn__label">문화</span>
+              </button>
+              <button class="category-btn" data-category="생활" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-life)">
+                  <span class="material-icons">home_repair_service</span>
+                </div>
+                <span class="category-btn__label">생활</span>
+              </button>
+              <button class="category-btn" data-category="의료" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-medical)">
+                  <span class="material-icons">medical_services</span>
+                </div>
+                <span class="category-btn__label">의료</span>
+              </button>
+              <button class="category-btn" data-category="기타" type="button">
+                <div class="category-btn__icon" style="background:var(--cat-etc)">
+                  <span class="material-icons">more_horiz</span>
+                </div>
+                <span class="category-btn__label">기타</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="form-section-label">날짜</p>
+            <input
+              id="expense-date"
+              class="input-field"
+              type="date"
+              style="font-family:var(--font-kor);"
+            />
+          </div>
+
+          <div>
+            <p class="form-section-label">메모 (선택)</p>
+            <textarea
+              id="expense-memo"
+              class="textarea-field"
+              placeholder="어디서 무엇을 샀나요?"
+              rows="2"
+              style="min-height:72px;"
+            ></textarea>
+          </div>
+
+        </div>
+
+        <!-- 커스텀 숫자 키패드 -->
+        <div class="numpad" role="group" aria-label="숫자 키패드">
+          <button class="numpad-key" data-key="1" type="button" aria-label="1">1</button>
+          <button class="numpad-key" data-key="2" type="button" aria-label="2">2</button>
+          <button class="numpad-key" data-key="3" type="button" aria-label="3">3</button>
+          <button class="numpad-key" data-key="4" type="button" aria-label="4">4</button>
+          <button class="numpad-key" data-key="5" type="button" aria-label="5">5</button>
+          <button class="numpad-key" data-key="6" type="button" aria-label="6">6</button>
+          <button class="numpad-key" data-key="7" type="button" aria-label="7">7</button>
+          <button class="numpad-key" data-key="8" type="button" aria-label="8">8</button>
+          <button class="numpad-key" data-key="9" type="button" aria-label="9">9</button>
+          <button class="numpad-key" data-key="00" type="button" aria-label="00">00</button>
+          <button class="numpad-key" data-key="0" type="button" aria-label="0">0</button>
+          <button class="numpad-key numpad-key--delete" data-key="⌫" type="button" aria-label="지우기">⌫</button>
+        </div>
+
+        <!-- 저장 버튼 -->
+        <div class="save-btn-area">
+          <button id="btn-save-expense" class="btn-primary" type="button">저장하기</button>
+        </div>
+
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         5. 기록 완료
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-expense-complete"
+      class="screen"
+      role="main"
+      aria-label="기록 완료"
+    >
+      <header class="page-header">
+        <button class="page-header__back" data-back="screen-home" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">기록 완료</h1>
+        <span class="page-header__spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="screen-body">
+        <div class="complete-inner">
+
+          <div class="complete-icon-wrap" aria-hidden="true">
+            <span class="material-icons">check_circle</span>
+          </div>
+
+          <h2 class="complete-title">소비가 기록되었어요!</h2>
+
+          <p class="complete-desc">
+            좋은 소비 습관이 만들어지고 있어요.<br>
+            작은 기록이 큰 변화를 만들어요. 🌱
+          </p>
+
+          <div aria-label="포인트 적립">
+            <span class="badge badge--success">+10P 포인트 적립</span>
+          </div>
+
+          <div class="complete-actions">
+            <button id="btn-go-home-from-complete" class="btn-primary" type="button">홈으로 돌아가기</button>
+            <button class="btn-ghost" data-back="screen-expense-input" type="button">하나 더 기록하기</button>
+          </div>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         6. 소비 분석 (Analytics)
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-analytics"
+      class="screen"
+      role="main"
+      aria-label="소비 분석"
+    >
+      <header class="app-header">
+        <span class="app-header__logo" style="font-size:18px;font-weight:700;color:var(--color-text-mid);">소비 분석</span>
+        <div class="app-header__actions">
+          <button id="btn-analytics-calendar" class="header-icon-btn" aria-label="월 선택">
+            <span class="material-icons">calendar_month</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body">
+        <div class="screen-inner">
+
+          <!-- 기간 필터 -->
+          <div class="chips-row" role="group" aria-label="기간 선택">
+            <button class="filter-chip filter-chip--active" data-period="current">이번 달</button>
+            <button class="filter-chip" data-period="prev">지난 달</button>
+            <button class="filter-chip" data-period="3m">3개월</button>
+            <button class="filter-chip" data-period="6m">6개월</button>
+          </div>
+
+          <!-- 빈 상태 (데이터 없을 때 기본 표시) -->
+          <div id="analytics-empty" class="empty-state" aria-live="polite">
+            <span class="material-icons empty-state__icon" aria-hidden="true" style="font-size:52px;">bar_chart</span>
+            <p class="empty-state__title">소비 기록이 없어요</p>
+            <p class="empty-state__desc">소비를 기록하면<br>분석 결과가 나타나요</p>
+          </div>
+
+          <!-- 데이터 섹션 (데이터 있을 때만 표시) -->
+          <div id="analytics-data" style="display:none;">
+
+            <!-- 총 소비 요약 -->
+            <div class="dashboard-card">
+              <p class="dashboard-card__label" id="analytics-period-label">-</p>
+              <p class="dashboard-card__value" id="analytics-total-val">-</p>
+              <p class="dashboard-card__sub" id="analytics-total-sub">-</p>
+            </div>
+
+            <!-- 요약 스탯 -->
+            <div class="analytics-summary">
+              <div class="stats-card">
+                <p class="stats-card__label">최대 지출</p>
+                <p class="stats-card__value" style="font-size:18px;" id="analytics-top-name">-</p>
+                <span class="stats-card__trend stats-card__trend--neutral" id="analytics-top-amt">-</span>
+              </div>
+              <div class="stats-card">
+                <p class="stats-card__label">평균 일 지출</p>
+                <p class="stats-card__value" style="font-size:18px;" id="analytics-avg-val">-</p>
+              </div>
+            </div>
+
+            <!-- 카테고리별 소비 -->
+            <div>
+              <div class="section-header">
+                <h2 class="section-title">카테고리별 소비</h2>
+              </div>
+              <div class="card" id="analytics-cat-list" style="padding:12px 20px;" aria-live="polite">
+                <!-- JS 렌더링 -->
+              </div>
+            </div>
+
+            <!-- AI 절약 제안 -->
+            <div class="ai-card" style="background:var(--color-primary);">
+              <div class="ai-card__icon-wrap">
+                <span class="material-icons">lightbulb</span>
+              </div>
+              <div class="ai-card__body">
+                <p class="ai-card__title">AI 절약 제안</p>
+                <p class="ai-card__message" id="analytics-ai-msg">소비를 기록하면 AI가 절약 방법을 알려드릴게요!</p>
+              </div>
+            </div>
+
+          </div><!-- /#analytics-data -->
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         7. 목표 관리 (Goal)
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-goal"
+      class="screen"
+      role="main"
+      aria-label="목표 관리"
+    >
+      <header class="app-header">
+        <span class="app-header__logo" style="font-size:18px;font-weight:700;color:var(--color-text-mid);">목표 관리</span>
+        <div class="app-header__actions">
+          <button id="btn-edit-goal" class="header-icon-btn" aria-label="목표 금액 편집">
+            <span class="material-icons">edit_note</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body">
+        <div class="screen-inner">
+
+          <!-- 도넛 차트 카드 -->
+          <div class="card" style="padding:var(--sp-5);">
+            <p class="dashboard-card__label" id="goal-month-label">- 월 예산 달성률</p>
+            <div class="goal-donut-wrap">
+              <div class="goal-donut-ring" aria-label="목표 달성률">
+                <svg width="160" height="160" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="70" cy="70" r="56" fill="none"
+                    stroke="var(--color-border)" stroke-width="12" />
+                  <circle id="goal-donut-stroke" cx="70" cy="70" r="56" fill="none"
+                    stroke="var(--color-primary-light)" stroke-width="12"
+                    stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                    stroke-linecap="round"
+                    transform="rotate(-90 70 70)" />
+                  <text id="goal-donut-pct" x="70" y="75" text-anchor="middle"
+                    font-size="28" font-weight="800"
+                    fill="var(--color-text-mid)" font-family="Poppins, sans-serif">-</text>
+                </svg>
+              </div>
+            </div>
+            <div class="goal-stats-row">
+              <div>
+                <p class="goal-stat-value" id="goal-target-amount">미설정</p>
+                <p class="goal-stat-label">월 예산</p>
+              </div>
+              <div>
+                <p class="goal-stat-value" id="goal-spent-amount">-</p>
+                <p class="goal-stat-label">사용 금액</p>
+              </div>
+              <div>
+                <p class="goal-stat-value" style="color:var(--color-primary-light);" id="goal-remain-amount">-</p>
+                <p class="goal-stat-label">남은 예산</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 예산 진행 카드 -->
+          <div class="card">
+            <div class="section-header" style="margin-bottom:var(--sp-4);">
+              <h2 class="section-title">이번 달 예산</h2>
+              <span id="goal-badge" class="badge badge--neutral">목표 미설정</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span class="progress-label__text" id="goal-progress-label">목표 금액을 설정해주세요</span>
+                <span class="progress-label__value" id="goal-progress-pct">-</span>
+              </div>
+              <div class="progress-bar progress-bar--lg">
+                <div class="progress-fill progress-fill--primary" id="goal-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 코치 카드 -->
+          <div class="ai-card">
+            <div class="ai-card__icon-wrap">
+              <span class="material-icons">emoji_events</span>
+            </div>
+            <div class="ai-card__body">
+              <p class="ai-card__title">AI 코치 메시지</p>
+              <p class="ai-card__message" id="goal-ai-coach-msg">목표 금액을 설정하면 달성률을 확인할 수 있어요!</p>
+            </div>
+          </div>
+
+          <!-- 목표 설정 CTA -->
+          <button id="btn-edit-goal-body" class="btn-primary" type="button">
+            목표 금액 설정하기
+          </button>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         8. 마이페이지 (Profile)
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-profile"
+      class="screen"
+      role="main"
+      aria-label="마이페이지"
+    >
+      <header class="app-header">
+        <span class="app-header__logo" style="font-size:18px;font-weight:700;color:var(--color-text-mid);">마이페이지</span>
+        <div class="app-header__actions">
+          <button id="btn-profile-settings" class="header-icon-btn" aria-label="설정">
+            <span class="material-icons">settings</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body">
+        <div class="screen-inner">
+
+          <!-- 프로필 카드 -->
+          <div class="profile-card">
+            <div class="profile-card__top">
+              <div class="profile-card__avatar" aria-hidden="true">
+                <span class="material-icons" style="font-size:32px;">person</span>
+              </div>
+              <div class="profile-card__info">
+                <p class="profile-card__name" id="profile-name">-</p>
+                <p class="profile-card__email" id="profile-email">-</p>
+              </div>
+            </div>
+            <div class="profile-card__stats">
+              <div class="profile-card__stat">
+                <p class="profile-card__stat-value" id="profile-points">0P</p>
+                <p class="profile-card__stat-label">보유 포인트</p>
+              </div>
+              <div class="profile-card__stat">
+                <p class="profile-card__stat-value" id="profile-goal-rate">-</p>
+                <p class="profile-card__stat-label">목표 달성률</p>
+              </div>
+              <div class="profile-card__stat">
+                <p class="profile-card__stat-value" id="profile-record-days">0일</p>
+                <p class="profile-card__stat-label">기록 유지일</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 소비 DNA 뱃지 -->
+          <div class="dna-badge" role="region" aria-label="나의 소비 유형">
+            <span class="dna-badge__emoji" aria-hidden="true">🌿</span>
+            <div>
+              <p class="dna-badge__title">절약형 플래너</p>
+              <p class="dna-badge__desc">계획적 소비를 잘 지키는 타입이에요</p>
+            </div>
+          </div>
+
+          <!-- 활동 설정 -->
+          <div>
+            <p class="settings-section-title">활동</p>
+            <div class="card" style="padding:0 20px;">
+              <div class="list-row" role="button" tabindex="0" id="btn-view-report">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">assessment</span>
+                </div>
+                <span class="list-row__label">나의 월간 리포트</span>
+                <span class="material-icons list-row__chevron">chevron_right</span>
+              </div>
+              <div class="list-row" role="button" tabindex="0">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">emoji_events</span>
+                </div>
+                <span class="list-row__label">나의 배지 & 포인트</span>
+                <span class="material-icons list-row__chevron">chevron_right</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 앱 설정 -->
+          <div id="section-app-settings">
+            <p class="settings-section-title">앱 설정</p>
+            <div class="card" style="padding:0 20px;">
+              <div class="list-row list-row--toggle">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">notifications_none</span>
+                </div>
+                <span class="list-row__label">알림 설정</span>
+                <label class="toggle-switch" aria-label="알림 토글">
+                  <input type="checkbox" id="toggle-notification" checked />
+                  <span class="toggle-thumb"></span>
+                </label>
+              </div>
+              <div class="list-row list-row--toggle">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">dark_mode</span>
+                </div>
+                <span class="list-row__label">다크모드</span>
+                <label class="toggle-switch" aria-label="다크모드 토글">
+                  <input type="checkbox" id="toggle-darkmode" />
+                  <span class="toggle-thumb"></span>
+                </label>
+              </div>
+              <div class="list-row" role="button" tabindex="0">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">lock_outline</span>
+                </div>
+                <span class="list-row__label">개인정보 보호</span>
+                <span class="material-icons list-row__chevron">chevron_right</span>
+              </div>
+              <div class="list-row" role="button" tabindex="0">
+                <div class="list-row__icon-wrap" aria-hidden="true">
+                  <span class="material-icons">help_outline</span>
+                </div>
+                <span class="list-row__label">고객 지원</span>
+                <span class="list-row__value">v1.0.0</span>
+                <span class="material-icons list-row__chevron">chevron_right</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 로그아웃 -->
+          <button id="btn-logout" class="btn-ghost" type="button" style="color:var(--color-danger);border-color:var(--color-danger)!important;">
+            로그아웃
+          </button>
+
+          <!-- 앱 버전 -->
+          <p class="app-version-footer">Money Coach v1.0.0</p>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         9. 나의 리포트 (AI Monthly Report)
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-report"
+      class="screen"
+      role="main"
+      aria-label="나의 리포트"
+    >
+      <header class="page-header">
+        <button class="page-header__back" data-back="screen-profile" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">월간 리포트</h1>
+        <button id="btn-share-report" class="header-icon-btn" aria-label="리포트 공유">
+          <span class="material-icons">share</span>
+        </button>
+      </header>
+
+      <main class="screen-body">
+
+        <!-- 히어로 섹션 (그라디언트) -->
+        <div class="report-hero">
+          <p class="report-month-label" id="report-month-label">- 월</p>
+          <p class="report-score-num" id="report-score-num" aria-label="이번 달 소비 점수">-</p>
+          <p class="report-score-sub">이번 달 소비 점수예요 🌿</p>
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="report-score-badge">소비를 기록해보세요</span>
+        </div>
+
+        <!-- 리포트 본문 -->
+        <div class="report-body">
+
+          <!-- 소비 요약 -->
+          <div>
+            <div class="section-header">
+              <h2 class="section-title">소비 요약</h2>
+            </div>
+            <div class="card">
+              <div style="display:flex;flex-direction:column;gap:var(--sp-3);">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;color:var(--color-text-sub);">총 지출</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--color-text-mid);" id="report-total">-</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;color:var(--color-text-sub);">절약 금액</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--color-primary-light);" id="report-saving">-</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;color:var(--color-text-sub);">기록 횟수</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--color-text-mid);" id="report-count">-</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:14px;color:var(--color-text-sub);">예산 달성률</span>
+                  <span style="font-size:16px;font-weight:700;color:var(--color-primary);" id="report-goal-rate">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 추천 -->
+          <div>
+            <div class="section-header">
+              <h2 class="section-title">AI 코치 메시지</h2>
+            </div>
+            <div class="ai-card">
+              <div class="ai-card__icon-wrap">
+                <span class="material-icons">lightbulb</span>
+              </div>
+              <div class="ai-card__body">
+                <p class="ai-card__title">다음 달을 준비해요</p>
+                <p class="ai-card__message">소비를 꾸준히 기록하면 더 나은 소비 습관을 만들 수 있어요. 함께 목표를 달성해봐요!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 공유 버튼 -->
+          <button class="btn-secondary" type="button" onclick="document.getElementById('btn-share-report').click()">
+            <span class="material-icons" style="font-size:18px;">share</span>
+            리포트 공유하기
+          </button>
+
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         하단 탭 네비게이션 (중앙 FAB 포함)
+         ══════════════════════════════════════════════════════ -->
+    <nav id="bottom-nav" class="bottom-nav bottom-nav--hidden" aria-label="하단 메뉴">
+      <a class="nav-item" data-screen="screen-home" role="button" tabindex="0" aria-label="홈">
+        <span class="material-icons nav-item__icon" aria-hidden="true">home</span>
+        <span class="nav-item__label">Home</span>
+      </a>
+      <a class="nav-item" data-screen="screen-analytics" role="button" tabindex="0" aria-label="분석">
+        <span class="material-icons nav-item__icon" aria-hidden="true">analytics</span>
+        <span class="nav-item__label">Analysis</span>
+      </a>
+
+      <!-- 중앙 FAB -->
+      <button class="nav-fab" id="btn-add-expense" type="button" aria-label="소비 기록 추가">
+        <span class="material-icons" aria-hidden="true">add</span>
+      </button>
+
+      <a class="nav-item" data-screen="screen-goal" role="button" tabindex="0" aria-label="목표">
+        <span class="material-icons nav-item__icon" aria-hidden="true">track_changes</span>
+        <span class="nav-item__label">Goal</span>
+      </a>
+      <a class="nav-item" data-screen="screen-profile" role="button" tabindex="0" aria-label="프로필">
+        <span class="material-icons nav-item__icon" aria-hidden="true">person</span>
+        <span class="nav-item__label">Profile</span>
+      </a>
+    </nav>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         알림 패널
+         ══════════════════════════════════════════════════════ -->
+    <div id="notif-overlay" class="notif-overlay" aria-hidden="true">
+      <div class="notif-panel" role="dialog" aria-label="알림">
+        <div class="notif-panel__header">
+          <h2 class="notif-panel__title">알림</h2>
+          <button id="btn-close-notifications" class="header-icon-btn" aria-label="닫기">
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+        <ul id="notif-list" class="notif-list" aria-live="polite"></ul>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         월 선택 달력 모달
+         ══════════════════════════════════════════════════════ -->
+    <div
+      id="modal-month-picker"
+      class="modal-overlay modal-overlay--hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="월 선택"
+    >
+      <div class="modal-content">
+        <div class="month-picker-year-row">
+          <button id="month-picker-prev" class="header-icon-btn" aria-label="이전 연도">
+            <span class="material-icons">chevron_left</span>
+          </button>
+          <span id="month-picker-year-label" class="month-picker-year-label">2025년</span>
+          <button id="month-picker-next" class="header-icon-btn" aria-label="다음 연도">
+            <span class="material-icons">chevron_right</span>
+          </button>
+        </div>
+        <div id="month-picker-grid" class="month-picker-grid"></div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         삭제 확인 모달
+         ══════════════════════════════════════════════════════ -->
+    <div
+      id="modal-delete-confirm"
+      class="modal-overlay modal-overlay--hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-delete-title"
+    >
+      <div class="modal-content card">
+        <h2 id="modal-delete-title" class="modal-title">정말 삭제하시겠어요?</h2>
+        <p class="modal-desc">삭제된 기록은 복구할 수 없어요.</p>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="btn-cancel-delete" type="button">취소</button>
+          <button class="btn-danger" id="btn-confirm-delete" type="button">삭제</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         목표 금액 편집 모달
+         ══════════════════════════════════════════════════════ -->
+    <div
+      id="modal-goal-edit"
+      class="modal-overlay modal-overlay--hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-goal-title"
+    >
+      <div class="modal-content card">
+        <h2 id="modal-goal-title" class="modal-title">월 예산 설정</h2>
+        <p class="modal-desc">이번 달 목표 금액을 입력해주세요</p>
+        <div class="input-group" style="margin:var(--sp-4) 0;">
+          <label class="input-label" for="goal-amount-input">목표 금액 (원)</label>
+          <input
+            id="goal-amount-input"
+            class="input-field"
+            type="number"
+            placeholder="예: 1500000"
+            min="0"
+            inputmode="numeric"
+          />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="btn-cancel-goal" type="button">취소</button>
+          <button class="btn-primary" id="btn-save-goal" type="button">저장</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         소비 내역 목록
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-expense-list"
+      class="screen screen--no-nav"
+      role="main"
+      aria-label="소비 내역"
+    >
+      <header class="page-header">
+        <button class="page-header__back" data-back="screen-home" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">소비 내역</h1>
+        <button id="btn-toggle-expense-search" class="header-icon-btn" aria-label="검색">
+          <span class="material-icons">search</span>
+        </button>
+      </header>
+
+      <!-- 검색바 (토글) -->
+      <div id="expense-list-search-wrap" style="display:none;padding:0 var(--sp-5) var(--sp-3);background:var(--color-surface);border-bottom:1px solid var(--color-border);">
+        <div class="search-input">
+          <span class="search-input__icon material-icons">search</span>
+          <input id="expense-search-input" class="search-input__field" type="text" placeholder="내역 검색" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- 필터 영역 -->
+      <div class="expense-list-filter-area">
+        <div class="chips-row" role="group" aria-label="카테고리 필터" style="padding:var(--sp-3) var(--sp-5) 0;">
+          <button class="filter-chip filter-chip--active" data-cat-filter="all">전체</button>
+          <button class="filter-chip" data-cat-filter="식비">🍽 식비</button>
+          <button class="filter-chip" data-cat-filter="교통">🚌 교통</button>
+          <button class="filter-chip" data-cat-filter="쇼핑">🛍 쇼핑</button>
+          <button class="filter-chip" data-cat-filter="문화">🎬 문화</button>
+          <button class="filter-chip" data-cat-filter="생활">🏠 생활</button>
+          <button class="filter-chip" data-cat-filter="의료">💊 의료</button>
+          <button class="filter-chip" data-cat-filter="기타">📦 기타</button>
+        </div>
+        <div class="chips-row" role="group" aria-label="날짜 필터" style="padding:var(--sp-2) var(--sp-5) var(--sp-3);">
+          <button class="filter-chip filter-chip--active" data-date-filter="current">이번 달</button>
+          <button class="filter-chip" data-date-filter="prev">지난 달</button>
+          <button class="filter-chip" data-date-filter="all">전체</button>
+        </div>
+      </div>
+
+      <main class="screen-body">
+        <!-- 요약 행 -->
+        <div style="padding:0 var(--sp-5);background:var(--color-surface);border-bottom:1px solid var(--color-border);">
+          <div class="expense-list-summary__inner">
+            <span class="expense-list-summary__label">총 <strong id="expense-list-count">0</strong>건</span>
+            <span class="expense-list-summary__total" id="expense-list-total">0원</span>
+          </div>
+        </div>
+
+        <!-- 내역 목록 -->
+        <div style="padding:var(--sp-4) var(--sp-5) calc(var(--sp-10) + env(safe-area-inset-bottom,0));">
+          <div class="card" style="padding:0 var(--sp-5);">
+            <div id="expense-list-full" aria-live="polite">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         AI 코치
+         ══════════════════════════════════════════════════════ -->
+    <section
+      id="screen-ai-coach"
+      class="screen screen--no-nav"
+      role="main"
+      aria-label="AI 코치"
+    >
+      <header class="page-header">
+        <button class="page-header__back" data-back="screen-home" aria-label="뒤로가기">
+          <span class="material-icons">arrow_back_ios_new</span>
+        </button>
+        <h1 class="page-header__title">AI 코치</h1>
+        <button id="btn-refresh-ai-coach" class="header-icon-btn" aria-label="새로고침">
+          <span class="material-icons">refresh</span>
+        </button>
+      </header>
+
+      <!-- 코치 배너 -->
+      <div class="coach-hero">
+        <div class="coach-hero__avatar">
+          <span class="material-icons">smart_toy</span>
+        </div>
+        <div class="coach-hero__body">
+          <p class="coach-hero__name">AI 소비 코치</p>
+          <p class="coach-hero__desc">소비 패턴을 분석해<br>맞춤형 코칭을 드려요</p>
+        </div>
+      </div>
+
+      <main class="screen-body">
+        <div class="screen-inner" style="padding-top:var(--sp-5);">
+          <div id="ai-coach-cards" class="coach-cards-list" aria-live="polite">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </main>
+    </section>
+
+
+    <!-- 토스트 컨테이너 -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  </div><!-- /#app -->
+
+  <!-- ── JavaScript (의존성 순서) ── -->
+  <script src="js/recipe.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
